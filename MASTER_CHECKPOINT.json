@@ -1,6 +1,6 @@
 {
   "schemaVersion": "light-remote.master-checkpoint.v1",
-  "updatedAt": "2026-11-10T03:31:29.624Z",
+  "updatedAt": "2026-12-04T05:50:00.000Z",
   "version": "0.10.1-dev.4",
   "phase": "DESKTOP_USER_EXPERIENCE_INTERNAL_CANDIDATE_ACCEPTED",
   "status": "DESKTOP_UX_IMPLEMENTED_CI45_PASS_INTERNAL_ARTIFACT_VERIFIED_LAB_DEPLOYED",
@@ -234,7 +234,8 @@
     "Legacy LM extension/RC50/Guest prototypes and full physical Windows ConPTY remain scoped backlog; full current Mac/Linux installers NOT_BUILT",
     "Full endpoint/schema catalog coverage and remaining legacy server route constants",
     "Signed legacy beta/feed migration before any future explicitly authorized public release",
-    "Memory/Codex100-row native window with notice; loaded task history initially renders10 and can show/load more; history is not immutable audit"
+    "Memory/Codex100-row native window with notice; loaded task history initially renders10 and can show/load more; history is not immutable audit",
+    "Fork Issue #2 asynchronous desktop result candidate: atomic commit passed on CI run 47276226911; PR-range repair focused tests PASS; full CI, isolated staging and real client acceptance pending."
   ],
   "repositoryReplacement": {
     "ownerConfirmed": true,
@@ -363,13 +364,13 @@
   },
   "commitSyncGate": {
     "schemaVersion": "light-remote.commit-sync.v1",
-    "taskId": "20261110-shortid-rmv2-readme-main-closure",
-    "status": "DOCS_F8A8B56_MAIN_PUBLISHED_CI42749798491_PASS_CLOSURE",
-    "summary": "Short ID A/B + detailed Real Remote V2 and new Permissions README corrections have been committed as f8a8b56acb91035652438551bb59c516351a0332, published on work, verified by GitHub Actions 42749798491 with truth/changes/baseline-required PASS, then promoted by non-forced fast-forward to protected main. Vietnamese and English documentation now link official ChatGPT plugin and Claude/Claude Code MCP setup. This is documentation-only closeout.",
-    "verification": "GitHub run42749798491 at f8a8b56: truth, changes, baseline-required all SUCCESS; Windows/Desktop/Core native jobs SKIPPED as expected for docs-only. VPS-ARM git ls-remote main/work both f8a8b56; local Project Truth PASS, Project Book PASS links393 routeChecks12, atomic commit-sync PASS, relative links and code fences validated, no test hostname or Vercel text. No executable changes, Owner Windows dev4 physical UAT pending, no public release/feed activation.",
-    "nextAction": "Finish closure docs commit on authorized work, verify its own baseline-required then fast-forward main without force. Future product step is Owner physical acceptance of pinned internal dev.4; do not touch production or signing feed without explicit approval.",
-    "sourceDigest": "98fd17c91f46f5be46e931427c46e25b1043d2e830ae260cb90f3af705d7134f",
-    "sourceFileCount": 1646
+    "taskId": "20261204-issue2-pr-range-ci-fork",
+    "status": "FORK_CI_RANGE_CANDIDATE_FOCUSED_PASS",
+    "summary": "Correct the fork CI pull-request commit range: verify the checked-out synthetic merge has exactly the event base/head parents, then run the unchanged atomic gate across base..PR head. Keep merged-tree truth/docs/integration, push/manual ranges, and all required CI checks. Invalid or mismatched PR identities fail closed.",
+    "verification": "Run 47276226911: actual atomic commit b77518f PASS; synthetic merge 86c12b2 caused false gate failure. Local disposable Git history range tests RED 2/6 PASS and GREEN 6/6 PASS, Python unittest with real git/bash and a range-enumeration gate stub. Regression test blob matches 6af82c9f7ef11f892cd7b8899f20303a4d6cb677. Full CI remains pending; no runtime change.",
+    "nextAction": "Publish by normal fast-forward only to existing fork fix branch. Verify CI truth, all authored commit receipts and baseline-required, followed by isolated staging and live authorized iOS/Windows acceptance. No merge, production, permission or main changes.",
+    "sourceDigest": "177f7f8f61c73f0ccfc67a0c1db3c52d07a71dd94933fc6ae31459d3cf77e157",
+    "sourceFileCount": 1648
   },
   "legacyFilesystemCleanup": {
     "taskId": "20261108-legacy-fs-cleanup-v1",
@@ -821,5 +822,23 @@
     "ownerWindowsInstallationChangedByCodex": false,
     "publicReleaseOrFeed": false,
     "acceptance": "docs/evidence/desktop-user-experience/ACCEPTANCE.json"
+  },
+  "issue2ForkCandidate": {
+    "repository": "KRU-OFFY/light-remote-mcp",
+    "baseCommit": "8ac627342e7caea097d551978ec0ed5b3c8bbc4a",
+    "priorDraftHead": "31dedba76f91fa37673a5f430a29d4e2d0d838c3",
+    "scope": "Fork-only source candidate, not an upstream or deployed runtime change.",
+    "verification": "Node.js 22.16.0 isolated focused regression: 10/10 PASS; test, job-view and sanitizer Git blob SHA match the published draft branch. Prior draft CI run 47266410518: truth/docs PASS, atomic commit gate FAIL, integration suite skipped. Full repository CI, staging ownership/security checks and live iOS/Windows acceptance remain unverified.",
+    "nextAction": "Publish this single atomic candidate to the existing fork draft branch only through an approved history reconciliation preserving the old tip; run unchanged CI gate and full suite, then isolated staging and physical acceptance. Do not merge, deploy, or change upstream/main/production.",
+    "productionChanged": false,
+    "physicalAcceptance": false,
+    "ciRangeRepair": {
+      "priorHead": "b77518f1639fc479bbc847e44a80e8dccc89ffea",
+      "priorRun": 47276226911,
+      "summary": "Correct the fork CI pull-request commit range: verify the checked-out synthetic merge has exactly the event base/head parents, then run the unchanged atomic gate across base..PR head. Keep merged-tree truth/docs/integration, push/manual ranges, and all required CI checks. Invalid or mismatched PR identities fail closed.",
+      "verification": "Run 47276226911: actual atomic commit b77518f PASS; synthetic merge 86c12b2 caused false gate failure. Local disposable Git history range tests RED 2/6 PASS and GREEN 6/6 PASS, Python unittest with real git/bash and a range-enumeration gate stub. Regression test blob matches 6af82c9f7ef11f892cd7b8899f20303a4d6cb677. Full CI remains pending; no runtime change.",
+      "nextAction": "Publish by normal fast-forward only to existing fork fix branch. Verify CI truth, all authored commit receipts and baseline-required, followed by isolated staging and live authorized iOS/Windows acceptance. No merge, production, permission or main changes.",
+      "productionChanged": false
+    }
   }
 }

@@ -253,3 +253,21 @@ All nine Desktop routes and login/link/confirm/consent now use task-oriented use
 - Receipt: 20261110-shortid-rmv2-readme-main-closure
 - Commit `f8a8b56` containing both public READMEs and atomic project docs passed [GitHub CI42749798491](https://github.com/n8n2erpnext/light-remote-mcp/actions/runs/42749798491): `truth` and `baseline-required` PASS; native jobs skipped for docs-only source.
 - Git SSH verified non-forced promotion to protected `main`, same ref as permanent `work`. This closeout does not rebuild Windows dev.4, deploy runtime, modify Owner installed devices or issue a signed public feed. Physical Owner acceptance remains separate.
+
+
+## 2026-12-04 — Fork-only asynchronous desktop job result candidate
+
+Receipt: 20261204-issue2-desktop-result-atomic-fork
+
+- Recover sanitized, bounded desktop windows/frame/observe/live-open resultData through the existing authorized MCP job-read path. No new permission, automatic replay, database payload retention, or production change.
+- Node.js 22.16.0 isolated focused regression: 10/10 PASS; test, job-view and sanitizer Git blob SHA match the published draft branch. Prior draft CI run 47266410518: truth/docs PASS, atomic commit gate FAIL, integration suite skipped. Full repository CI, staging ownership/security checks and live iOS/Windows acceptance remain unverified.
+- Publish this single atomic candidate to the existing fork draft branch only through an approved history reconciliation preserving the old tip; run unchanged CI gate and full suite, then isolated staging and physical acceptance. Do not merge, deploy, or change upstream/main/production.
+
+
+## 2026-12-04 — Fork CI synthetic PR merge range correction
+
+Receipt: 20261204-issue2-pr-range-ci-fork
+
+- Correct the fork CI pull-request commit range: verify the checked-out synthetic merge has exactly the event base/head parents, then run the unchanged atomic gate across base..PR head. Keep merged-tree truth/docs/integration, push/manual ranges, and all required CI checks. Invalid or mismatched PR identities fail closed.
+- Run 47276226911: actual atomic commit b77518f PASS; synthetic merge 86c12b2 caused false gate failure. Local disposable Git history range tests RED 2/6 PASS and GREEN 6/6 PASS, Python unittest with real git/bash and a range-enumeration gate stub. Regression test blob matches 6af82c9f7ef11f892cd7b8899f20303a4d6cb677. Full CI remains pending; no runtime change.
+- Publish by normal fast-forward only to existing fork fix branch. Verify CI truth, all authored commit receipts and baseline-required, followed by isolated staging and live authorized iOS/Windows acceptance. No merge, production, permission or main changes.

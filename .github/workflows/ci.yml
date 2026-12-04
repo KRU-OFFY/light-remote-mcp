@@ -51,6 +51,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -58,7 +59,23 @@ jobs:
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
             BASE="$(git rev-parse HEAD^)"
           fi
-          node deploy/unified/commit-sync-gate.mjs --range "$BASE" HEAD
+          RANGE_HEAD=HEAD
+          if [[ "$EVENT" == pull_request ]]; then
+            # Checkout remains the merged tree for truth, docs and integration tests.
+            # Only omit the synthetic merge itself, never a submitted PR commit.
+            if [[ ! "${PR_BASE:-}" =~ ^[0-9a-f]{40}$ || ! "${PR_HEAD:-}" =~ ^[0-9a-f]{40}$ ]]; then
+              echo 'Invalid pull request commit identities' >&2
+              exit 1
+            fi
+            read -r -a parents <<< "$(git rev-list --parents -n 1 HEAD)"
+            if [[ "${#parents[@]}" -ne 3 || "${parents[1]}" != "$PR_BASE" || "${parents[2]}" != "$PR_HEAD" ]]; then
+              echo 'Checked-out merge does not match pull request base/head' >&2
+              exit 1
+            fi
+            BASE="$PR_BASE"
+            RANGE_HEAD="$PR_HEAD"
+          fi
+          node deploy/unified/commit-sync-gate.mjs --range "$BASE" "$RANGE_HEAD"
   dependency-lock:
     name: Committed native dependency resolution
     needs: [changes, truth]
