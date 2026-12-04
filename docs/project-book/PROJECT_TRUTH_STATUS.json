@@ -14,7 +14,7 @@
   "officialRepositoryId": 1450214328,
   "verifiedBuiltSourceCommit": "947a11763161aca6856ffc1e8e18dc8fc446ede7",
   "verifiedBuiltSourceTree": "0ef2892ae2b8ecf253e35510548a1493673d21ee",
-  "checkpointUpdatedAt": "2026-12-04T05:36:00.000Z",
+  "checkpointUpdatedAt": "2026-12-04T05:50:00.000Z",
   "migrationPhase": "DESKTOP_USER_EXPERIENCE_INTERNAL_CANDIDATE_ACCEPTED",
   "ci": {
     "status": "success",
@@ -45,7 +45,7 @@
     "Full endpoint/schema catalog coverage and remaining legacy server route constants",
     "Signed legacy beta/feed migration before any future explicitly authorized public release",
     "Memory/Codex100-row native window with notice; loaded task history initially renders10 and can show/load more; history is not immutable audit",
-    "Fork Issue #2 asynchronous desktop result candidate: focused tests PASS; atomic publication, full CI, isolated staging and real client acceptance pending."
+    "Fork Issue #2 asynchronous desktop result candidate: atomic commit passed on CI run 47276226911; PR-range repair focused tests PASS; full CI, isolated staging and real client acceptance pending."
   ],
   "historicalRefsOnly": {
     "oldRepository": "n8n2erpnext/light-remote-mcp-archive-20261108",

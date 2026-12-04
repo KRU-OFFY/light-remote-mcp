@@ -1,6 +1,6 @@
 {
   "schemaVersion": "light-remote.master-checkpoint.v1",
-  "updatedAt": "2026-12-04T05:36:00.000Z",
+  "updatedAt": "2026-12-04T05:50:00.000Z",
   "version": "0.10.1-dev.4",
   "phase": "DESKTOP_USER_EXPERIENCE_INTERNAL_CANDIDATE_ACCEPTED",
   "status": "DESKTOP_UX_IMPLEMENTED_CI45_PASS_INTERNAL_ARTIFACT_VERIFIED_LAB_DEPLOYED",
@@ -235,7 +235,7 @@
     "Full endpoint/schema catalog coverage and remaining legacy server route constants",
     "Signed legacy beta/feed migration before any future explicitly authorized public release",
     "Memory/Codex100-row native window with notice; loaded task history initially renders10 and can show/load more; history is not immutable audit",
-    "Fork Issue #2 asynchronous desktop result candidate: focused tests PASS; atomic publication, full CI, isolated staging and real client acceptance pending."
+    "Fork Issue #2 asynchronous desktop result candidate: atomic commit passed on CI run 47276226911; PR-range repair focused tests PASS; full CI, isolated staging and real client acceptance pending."
   ],
   "repositoryReplacement": {
     "ownerConfirmed": true,
@@ -364,13 +364,13 @@
   },
   "commitSyncGate": {
     "schemaVersion": "light-remote.commit-sync.v1",
-    "taskId": "20261204-issue2-desktop-result-atomic-fork",
-    "status": "FORK_CANDIDATE_FOCUSED_PASS_FULL_CI_PENDING",
-    "summary": "Recover sanitized, bounded desktop windows/frame/observe/live-open resultData through the existing authorized MCP job-read path. No new permission, automatic replay, database payload retention, or production change.",
-    "verification": "Node.js 22.16.0 isolated focused regression: 10/10 PASS; test, job-view and sanitizer Git blob SHA match the published draft branch. Prior draft CI run 47266410518: truth/docs PASS, atomic commit gate FAIL, integration suite skipped. Full repository CI, staging ownership/security checks and live iOS/Windows acceptance remain unverified.",
-    "nextAction": "Publish this single atomic candidate to the existing fork draft branch only through an approved history reconciliation preserving the old tip; run unchanged CI gate and full suite, then isolated staging and physical acceptance. Do not merge, deploy, or change upstream/main/production.",
-    "sourceDigest": "5c993d5698b88b6970b7de603eaa95491d3c8cd746962285213d3daca813b77a",
-    "sourceFileCount": 1647
+    "taskId": "20261204-issue2-pr-range-ci-fork",
+    "status": "FORK_CI_RANGE_CANDIDATE_FOCUSED_PASS",
+    "summary": "Correct the fork CI pull-request commit range: verify the checked-out synthetic merge has exactly the event base/head parents, then run the unchanged atomic gate across base..PR head. Keep merged-tree truth/docs/integration, push/manual ranges, and all required CI checks. Invalid or mismatched PR identities fail closed.",
+    "verification": "Run 47276226911: actual atomic commit b77518f PASS; synthetic merge 86c12b2 caused false gate failure. Local disposable Git history range tests RED 2/6 PASS and GREEN 6/6 PASS, Python unittest with real git/bash and a range-enumeration gate stub. Regression test blob matches 6af82c9f7ef11f892cd7b8899f20303a4d6cb677. Full CI remains pending; no runtime change.",
+    "nextAction": "Publish by normal fast-forward only to existing fork fix branch. Verify CI truth, all authored commit receipts and baseline-required, followed by isolated staging and live authorized iOS/Windows acceptance. No merge, production, permission or main changes.",
+    "sourceDigest": "177f7f8f61c73f0ccfc67a0c1db3c52d07a71dd94933fc6ae31459d3cf77e157",
+    "sourceFileCount": 1648
   },
   "legacyFilesystemCleanup": {
     "taskId": "20261108-legacy-fs-cleanup-v1",
@@ -831,6 +831,14 @@
     "verification": "Node.js 22.16.0 isolated focused regression: 10/10 PASS; test, job-view and sanitizer Git blob SHA match the published draft branch. Prior draft CI run 47266410518: truth/docs PASS, atomic commit gate FAIL, integration suite skipped. Full repository CI, staging ownership/security checks and live iOS/Windows acceptance remain unverified.",
     "nextAction": "Publish this single atomic candidate to the existing fork draft branch only through an approved history reconciliation preserving the old tip; run unchanged CI gate and full suite, then isolated staging and physical acceptance. Do not merge, deploy, or change upstream/main/production.",
     "productionChanged": false,
-    "physicalAcceptance": false
+    "physicalAcceptance": false,
+    "ciRangeRepair": {
+      "priorHead": "b77518f1639fc479bbc847e44a80e8dccc89ffea",
+      "priorRun": 47276226911,
+      "summary": "Correct the fork CI pull-request commit range: verify the checked-out synthetic merge has exactly the event base/head parents, then run the unchanged atomic gate across base..PR head. Keep merged-tree truth/docs/integration, push/manual ranges, and all required CI checks. Invalid or mismatched PR identities fail closed.",
+      "verification": "Run 47276226911: actual atomic commit b77518f PASS; synthetic merge 86c12b2 caused false gate failure. Local disposable Git history range tests RED 2/6 PASS and GREEN 6/6 PASS, Python unittest with real git/bash and a range-enumeration gate stub. Regression test blob matches 6af82c9f7ef11f892cd7b8899f20303a4d6cb677. Full CI remains pending; no runtime change.",
+      "nextAction": "Publish by normal fast-forward only to existing fork fix branch. Verify CI truth, all authored commit receipts and baseline-required, followed by isolated staging and live authorized iOS/Windows acceptance. No merge, production, permission or main changes.",
+      "productionChanged": false
+    }
   }
 }
