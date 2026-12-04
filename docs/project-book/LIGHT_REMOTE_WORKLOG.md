@@ -253,3 +253,12 @@ All nine Desktop routes and login/link/confirm/consent now use task-oriented use
 - Receipt: 20261110-shortid-rmv2-readme-main-closure
 - Commit `f8a8b56` containing both public READMEs and atomic project docs passed [GitHub CI42749798491](https://github.com/n8n2erpnext/light-remote-mcp/actions/runs/42749798491): `truth` and `baseline-required` PASS; native jobs skipped for docs-only source.
 - Git SSH verified non-forced promotion to protected `main`, same ref as permanent `work`. This closeout does not rebuild Windows dev.4, deploy runtime, modify Owner installed devices or issue a signed public feed. Physical Owner acceptance remains separate.
+
+
+## 2026-12-04 — Fork-only asynchronous desktop job result candidate
+
+Receipt: 20261204-issue2-desktop-result-atomic-fork
+
+- Recover sanitized, bounded desktop windows/frame/observe/live-open resultData through the existing authorized MCP job-read path. No new permission, automatic replay, database payload retention, or production change.
+- Node.js 22.16.0 isolated focused regression: 10/10 PASS; test, job-view and sanitizer Git blob SHA match the published draft branch. Prior draft CI run 47266410518: truth/docs PASS, atomic commit gate FAIL, integration suite skipped. Full repository CI, staging ownership/security checks and live iOS/Windows acceptance remain unverified.
+- Publish this single atomic candidate to the existing fork draft branch only through an approved history reconciliation preserving the old tip; run unchanged CI gate and full suite, then isolated staging and physical acceptance. Do not merge, deploy, or change upstream/main/production.

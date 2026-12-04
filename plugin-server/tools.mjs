@@ -745,9 +745,9 @@ export function registerPluginTools(server,identity){
 
   add(server,'light_remote_job',{
     title:'Read durable job status',
-    description:'Read an existing job instead of repeating an operation.',
+    description:'Read an existing job instead of repeating an operation. Completed desktop windows, frame, observe and live-open jobs may include bounded data and resultState; unavailable results cannot be recovered from metadata alone.',
     inputSchema:{jobId:id},securitySchemes:security(['remote:read']),annotations:annotations(true,false,false,true)
-  },guarded(identity,['remote:read'],(a,x)=>a.job(x.jobId)));
+  },guarded(identity,['remote:read'],(a,x)=>a.job(x.jobId,{includeDesktopResult:true})));
 
   add(server,'light_remote_cancel_job',{
     title:'Cancel queued job or request verified Kill of running command',

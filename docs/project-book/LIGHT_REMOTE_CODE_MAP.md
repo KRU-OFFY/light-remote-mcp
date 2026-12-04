@@ -154,3 +154,8 @@ Current accepted2771f47 evidence is docs/evidence/desktop-backend/ACCEPTANCE.jso
 ## Rebuild Desktop as a user workspace and fix populated approval and monitor layouts
 
 Desktop App.tsx retains native Owner/poller/action coordination, with synchronous current-Owner B/device display fences. WorkspaceShell.tsx owns shared navigation/header/account menu; WorkspaceViews.tsx owns Overview/AI Access/Settings presentation; components/ProductUi.tsx owns friendly badges/time/details. FeatureScreens.tsx provides filtered/bounded task/session/device/account views; NativeModuleScreens.tsx retains existing native actions and confirmations behind product controls. plugin-server/desktop-consent-page.mjs is presentation-only; desktop-auth-v4-server.mjs remains the security boundary. e2e/fixtures/user-experience.tsx is synthetic QA only and absent from the production entry/bundle.
+
+
+## Fork candidate: asynchronous desktop result retrieval
+
+The fork candidate adds opt-in bounded desktop result projection in [job-view.mjs](../../plugin-server/job-view.mjs), invoked only from the authenticated job-read adapter in [operator-adapter.mjs](../../plugin-server/operator-adapter.mjs) and [tools.mjs](../../plugin-server/tools.mjs). [Focused regression](../../plugin-server/desktop-job-result.test.mjs) covers available, pending, unavailable and too-large results, unchanged default metadata, and sanitized fields. Live Operator job storage is reused; historical metadata-only jobs cannot restore discarded payloads. No new durable payload store or permission. This is source-level candidate evidence, not a deployed fix.

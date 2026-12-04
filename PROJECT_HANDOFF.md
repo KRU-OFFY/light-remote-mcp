@@ -286,3 +286,11 @@ All11 targeted tests PASS on ARM, including the unchanged A/B IPC authority chec
 - Verification: CI `truth`, `changes` and `baseline-required` SUCCESS; native Windows/Desktop/Core jobs SKIPPED for documentation-only change, not newly proved. Local Project Truth, Project Book (393 links/12 routes), atomic gate and README local links PASS. No deployed Agent, Owner Windows app, DB or signed public feed modified; dev.4 physical acceptance remains NOT_RUN.
 - Next: Commit this post-promotion receipt with atomic gate to `work`, verify its own scoped CI and fast-forward `main` without force. Next product objective remains Owner physical validation of the pinned dev.4 internal installer.
 - Rollback: review/revert only README and documentation receipts; preserve live device services and identity/grants.
+
+
+## Task Receipt: 20261204-issue2-desktop-result-atomic-fork
+
+- Status: FORK_CANDIDATE_FOCUSED_PASS_FULL_CI_PENDING. Fork-only source candidate, not an upstream or deployed runtime change.
+- Source: KRU-OFFY/light-remote-mcp; base 8ac627342e7caea097d551978ec0ed5b3c8bbc4a; previous draft tip 31dedba76f91fa37673a5f430a29d4e2d0d838c3. The source blob digest is recorded in MASTER_CHECKPOINT.json; no claim of a deployed build.
+- Verification: Node.js 22.16.0 isolated focused regression: 10/10 PASS; test, job-view and sanitizer Git blob SHA match the published draft branch. Prior draft CI run 47266410518: truth/docs PASS, atomic commit gate FAIL, integration suite skipped. Full repository CI, staging ownership/security checks and live iOS/Windows acceptance remain unverified.
+- Next: Publish this single atomic candidate to the existing fork draft branch only through an approved history reconciliation preserving the old tip; run unchanged CI gate and full suite, then isolated staging and physical acceptance. Do not merge, deploy, or change upstream/main/production.
